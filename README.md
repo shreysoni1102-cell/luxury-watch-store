@@ -132,4 +132,4 @@ Open `frontend/index.html` in your browser
 *Built with ❤️ for the love of horology*
 
 
-<!-- Dev checkpoint: chore: initial project repository structure setup (2026-01-06 10:00:00) -->
+<!-- Dev checkpoint: docs: document luxury watch store system architecture in README (2026-01-06 18:15:00) -->
