@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONOS — Luxury Watch Store | World's Finest Timepieces</title>
+<meta name="description" content="Discover the world's finest luxury watches. Rolex, Patek Philippe, AP, Omega and 17+ premium brands curated for the discerning collector.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/custom.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{gold:{400:'#f0d060',500:'#d4af37',600:'#c9a84c',700:'#a07020'}},fontFamily:{display:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}}}</script>
+<style>
+.wish-active{color:#ef4444}
+.btn-wish.wished{color:#ef4444}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+#hero-badge, #hero-headline, #hero-desc {
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+              transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), 
+              filter 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, opacity, filter;
+}
+#hero-badge:not(.hero-fade-out) {
+  transition-delay: 50ms;
+}
+#hero-headline:not(.hero-fade-out) {
+  transition-delay: 200ms;
+}
+#hero-desc:not(.hero-fade-out) {
+  transition-delay: 350ms;
+}
+.hero-fade-out {
+  opacity: 0 !important;
+  transform: translateY(25px) !important;
+  filter: blur(12px) !important;
+  transition-duration: 0.4s !important;
+  transition-delay: 0ms !important;
+}
+</style>
+</head>
+<body class="bg-[#070707] text-white font-sans">
+
+<!-- NAV -->
+<nav id="main-nav" class="nav-blur fixed top-0 w-full z-50 border-b border-[#111] transition-all duration-300" style="background:rgba(7,7,7,0.85)">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-sm font-bold text-black shadow-lg">C</div>
+      <span class="font-display text-xl font-bold tracking-wide text-white">CHRONOS</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="collections.html" class="nav-link">Collections</a>
+      <a href="brands.html" class="nav-link">Brands</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="relative hidden md:block">
+        <input id="search-input" type="text" placeholder="Search watches…" autocomplete="off"
+          class="bg-[#111] border border-[#222] text-white text-sm px-4 py-2 pl-9 rounded-full focus:outline-none focus:border-yellow-600 transition-colors w-52">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <div id="search-dropdown" class="hidden absolute top-full left-0 mt-2 w-72 bg-[#111] border border-[#222] rounded-xl overflow-hidden shadow-2xl z-50"></div>
+      </div>
+      <a href="wishlist.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318z"/></svg>
+        <span class="wishlist-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="cart-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-500 text-black text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 text-gray-400 hover:text-white transition-colors">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-[#1f1f1f] px-6 py-4 flex flex-col gap-3">
+    <a href="index.html" class="text-gray-300 hover:text-yellow-500 py-1">Home</a>
+    <a href="collections.html" class="text-gray-300 hover:text-yellow-500 py-1">Collections</a>
+    <a href="brands.html" class="text-gray-300 hover:text-yellow-500 py-1">Brands</a>
+    <a href="contact.html" class="text-gray-300 hover:text-yellow-500 py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-bg hero-grid min-h-screen flex items-center relative overflow-hidden pt-20">
+  <div class="hero-orb w-96 h-96 bg-yellow-500/8 top-20 left-10"></div>
+  <div class="hero-orb w-72 h-72 bg-blue-500/5 bottom-20 right-20"></div>
+  <div class="hero-orb w-52 h-52 bg-yellow-600/6 top-1/2 right-1/3"></div>
+  <div class="max-w-7xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center w-full">
+    <div class="animate-fade-in-up">
+      <div id="hero-badge" class="inline-flex items-center gap-2 border border-yellow-700/40 bg-yellow-900/10 px-3 py-1 rounded-full text-yellow-600 text-xs font-medium tracking-widest uppercase mb-6">
+        ✦ &nbsp;Est. 2026 · Premium Curated Collection
+      </div>
+      <h1 id="hero-headline" class="font-display text-5xl md:text-7xl font-bold leading-[1.05] mb-6">
+        Time Is<br><span class="gold-text">Crafted,</span><br>Not Found.
+      </h1>
+      <p id="hero-desc" class="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">Explore the world's most sought-after timepieces — from Rolex to Patek Philippe. Each watch a masterpiece of human ingenuity.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="collections.html" class="btn-gold px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest">Browse Collection</a>
+        <a href="brands.html" class="btn-outline-gold px-8 py-3.5 rounded-full text-sm font-bold uppercase tracking-widest">All Brands</a>
+      </div>
+      <div class="flex items-center gap-8 mt-12">
+        <div><div id="stat-watches" class="text-3xl font-display font-bold text-yellow-500">32+</div><div class="text-gray-500 text-xs uppercase tracking-widest mt-1">Timepieces</div></div>
+        <div class="w-px h-10 bg-[#222]"></div>
+        <div><div class="text-3xl font-display font-bold text-yellow-500">17</div><div class="text-gray-500 text-xs uppercase tracking-widest mt-1">Brands</div></div>
+        <div class="w-px h-10 bg-[#222]"></div>
+        <div><div class="text-3xl font-display font-bold text-yellow-500">100%</div><div class="text-gray-500 text-xs uppercase tracking-widest mt-1">Authentic</div></div>
+      </div>
+    </div>
+    <div class="hidden md:flex justify-center items-center animate-float z-10">
+      <div class="relative flex items-center justify-center w-[520px] h-[550px]">
+        <div class="absolute inset-0 bg-yellow-500/5 rounded-full blur-3xl"></div>
+        
+        <!-- Left Chevron Button -->
+        <button id="hero-prev-btn" class="absolute left-[-45px] z-30 w-12 h-12 rounded-full border border-yellow-600/30 bg-black/60 backdrop-blur-md hover:bg-yellow-500 hover:text-black hover:border-yellow-500 flex items-center justify-center text-yellow-500 font-bold transition-all duration-300 hover:scale-110 shadow-lg active:scale-95" onclick="cycleHeroSlides('prev')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="relative flex items-center justify-center w-full h-full overflow-visible" id="hero-watch-display"></div>
+
+        <!-- Right Chevron Button -->
+        <button id="hero-next-btn" class="absolute right-[-45px] z-30 w-12 h-12 rounded-full border border-yellow-600/30 bg-black/60 backdrop-blur-md hover:bg-yellow-500 hover:text-black hover:border-yellow-500 flex items-center justify-center text-yellow-500 font-bold transition-all duration-300 hover:scale-110 shadow-lg active:scale-95" onclick="cycleHeroSlides('next')">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-600 text-xs uppercase tracking-widest">
+    <span>Scroll</span>
+    <div class="w-px h-8 bg-gradient-to-b from-yellow-600 to-transparent"></div>
+  </div>
+</section>
+
+<!-- TICKER BAR -->
+<div class="border-y border-[#1a1a1a] bg-[#0a0a0a] py-3 overflow-hidden">
+  <div class="ticker-wrap"><div class="ticker-content text-yellow-700/60 text-xs uppercase tracking-widest" id="ticker-text">
+    ✦ Free Shipping on orders over $10,000 &nbsp;&nbsp; ✦ Authenticity Guaranteed &nbsp;&nbsp; ✦ 30-Day Returns &nbsp;&nbsp; ✦ Expert Watch Consultation &nbsp;&nbsp; ✦ Secure Insured Delivery &nbsp;&nbsp; ✦ Free Shipping on orders over $10,000 &nbsp;&nbsp; ✦ Authenticity Guaranteed &nbsp;&nbsp; ✦ 30-Day Returns &nbsp;&nbsp; ✦ Expert Watch Consultation &nbsp;&nbsp; ✦ Secure Insured Delivery &nbsp;&nbsp;
+  </div></div>
+</div>
+
+<!-- FEATURED WATCHES -->
+<section class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-end justify-between mb-12 reveal">
+      <div>
+        <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-2">Curated for You</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold">Featured <span class="gold-text">Timepieces</span></h2>
+        <div class="section-line mt-4"></div>
+      </div>
+      <a href="collections.html" class="hidden md:flex btn-outline-gold px-6 py-2.5 rounded-full text-sm font-medium">View All →</a>
+    </div>
+    <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <!-- Populated by JS -->
+      <div class="watch-card"><div class="skeleton" style="aspect-ratio:1"></div><div class="p-5 space-y-3"><div class="skeleton h-3 w-20 rounded"></div><div class="skeleton h-5 w-40 rounded"></div><div class="skeleton h-7 w-28 rounded"></div></div></div>
+      <div class="watch-card"><div class="skeleton" style="aspect-ratio:1"></div><div class="p-5 space-y-3"><div class="skeleton h-3 w-20 rounded"></div><div class="skeleton h-5 w-36 rounded"></div><div class="skeleton h-7 w-28 rounded"></div></div></div>
+      <div class="watch-card"><div class="skeleton" style="aspect-ratio:1"></div><div class="p-5 space-y-3"><div class="skeleton h-3 w-20 rounded"></div><div class="skeleton h-5 w-40 rounded"></div><div class="skeleton h-7 w-28 rounded"></div></div></div>
+      <div class="watch-card"><div class="skeleton" style="aspect-ratio:1"></div><div class="p-5 space-y-3"><div class="skeleton h-3 w-20 rounded"></div><div class="skeleton h-5 w-36 rounded"></div><div class="skeleton h-7 w-28 rounded"></div></div></div>
+    </div>
+    <div class="text-center mt-8 md:hidden"><a href="collections.html" class="btn-outline-gold px-8 py-3 rounded-full text-sm">View All Watches</a></div>
+  </div>
+</section>
+
+<!-- BRAND SHOWCASE -->
+<section class="py-20 px-5 bg-[#0a0a0a] border-y border-[#1a1a1a]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12 reveal">
+      <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-2">Heritage & Prestige</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Premium <span class="gold-text">Brands</span></h2>
+      <div class="section-line mx-auto mt-4"></div>
+    </div>
+    <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+      <!-- Populated by JS -->
+    </div>
+    <div class="text-center mt-10 reveal"><a href="brands.html" class="btn-gold px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest">Explore All Brands</a></div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="py-24 px-5">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-end justify-between mb-12 reveal">
+      <div>
+        <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-2">Just Arrived</p>
+        <h2 class="font-display text-4xl font-bold">New <span class="gold-text">Arrivals</span></h2>
+        <div class="section-line mt-4"></div>
+      </div>
+    </div>
+    <div id="new-grid" class="grid grid-cols-2 md:grid-cols-3 gap-5"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="py-24 px-5 bg-gradient-to-br from-[#0a0a0a] to-[#070707] border-y border-[#1a1a1a]">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-2">Our Promise</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Why <span class="gold-text">CHRONOS?</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass rounded-2xl p-7 reveal" style="animation-delay:0.1s">
+        <div class="w-12 h-12 rounded-xl bg-yellow-900/30 border border-yellow-700/20 flex items-center justify-center text-2xl mb-5">🔐</div>
+        <h3 class="text-white font-semibold mb-2">100% Authentic</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Every watch is certified genuine with full provenance documentation.</p>
+      </div>
+      <div class="glass rounded-2xl p-7 reveal" style="animation-delay:0.2s">
+        <div class="w-12 h-12 rounded-xl bg-yellow-900/30 border border-yellow-700/20 flex items-center justify-center text-2xl mb-5">🚀</div>
+        <h3 class="text-white font-semibold mb-2">Free Insured Shipping</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Orders over $10,000 ship free with full insurance coverage.</p>
+      </div>
+      <div class="glass rounded-2xl p-7 reveal" style="animation-delay:0.3s">
+        <div class="w-12 h-12 rounded-xl bg-yellow-900/30 border border-yellow-700/20 flex items-center justify-center text-2xl mb-5">↩️</div>
+        <h3 class="text-white font-semibold mb-2">30-Day Returns</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Not completely satisfied? Return within 30 days, no questions asked.</p>
+      </div>
+      <div class="glass rounded-2xl p-7 reveal" style="animation-delay:0.4s">
+        <div class="w-12 h-12 rounded-xl bg-yellow-900/30 border border-yellow-700/20 flex items-center justify-center text-2xl mb-5">🎯</div>
+        <h3 class="text-white font-semibold mb-2">Expert Concierge</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Our horological experts guide you to the perfect timepiece.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="py-20 px-5">
+  <div class="max-w-2xl mx-auto text-center reveal">
+    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-3">Stay In The Loop</p>
+    <h2 class="font-display text-4xl font-bold mb-4">Exclusive <span class="gold-text">Access</span></h2>
+    <p class="text-gray-500 mb-8">Be the first to know about new arrivals, limited editions, and private sales.</p>
+    <div class="flex gap-3 max-w-md mx-auto">
+      <input type="email" placeholder="Your email address" class="input-gold flex-1 text-sm">
+      <button class="btn-gold px-6 py-3 rounded-xl text-sm font-bold whitespace-nowrap" onclick="showToast('🎉 Subscribed! Welcome to CHRONOS.','success')">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0a0a0a] border-t border-[#1a1a1a] pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-sm">C</div>
+          <span class="font-display text-xl font-bold">CHRONOS</span>
+        </div>
+        <p class="text-gray-600 text-sm leading-relaxed mb-5">The world's finest timepieces, curated for the discerning collector.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-8 h-8 rounded-full border border-[#222] flex items-center justify-center text-gray-600 hover:border-yellow-600 hover:text-yellow-500 transition-colors text-xs font-bold">f</a>
+          <a href="#" class="w-8 h-8 rounded-full border border-[#222] flex items-center justify-center text-gray-600 hover:border-yellow-600 hover:text-yellow-500 transition-colors text-xs font-bold">ig</a>
+          <a href="#" class="w-8 h-8 rounded-full border border-[#222] flex items-center justify-center text-gray-600 hover:border-yellow-600 hover:text-yellow-500 transition-colors text-xs font-bold">tw</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-5">Collections</h4>
+        <ul class="space-y-2.5">
+          <li><a href="collections.html?category=Dive" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Dive Watches</a></li>
+          <li><a href="collections.html?category=Chronograph" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Chronographs</a></li>
+          <li><a href="collections.html?category=Dress" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Dress Watches</a></li>
+          <li><a href="collections.html?category=Sports" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Sports Watches</a></li>
+          <li><a href="collections.html?category=Pilot" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Pilot Watches</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-5">Brands</h4>
+        <ul class="space-y-2.5">
+          <li><a href="collections.html?brand=Rolex" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Rolex</a></li>
+          <li><a href="collections.html?brand=Patek Philippe" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Patek Philippe</a></li>
+          <li><a href="collections.html?brand=Audemars Piguet" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Audemars Piguet</a></li>
+          <li><a href="collections.html?brand=Omega" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Omega</a></li>
+          <li><a href="brands.html" class="text-yellow-600 text-sm hover:text-yellow-400 transition-colors">All Brands →</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-xs uppercase tracking-widest mb-5">Support</h4>
+        <ul class="space-y-2.5">
+          <li><a href="contact.html" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Contact Us</a></li>
+          <li><a href="#" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Authenticity</a></li>
+          <li><a href="#" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Returns Policy</a></li>
+          <li><a href="#" class="text-gray-600 text-sm hover:text-yellow-500 transition-colors">Care & Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[#181818] pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="text-gray-700 text-xs">© 2026 CHRONOS Luxury Watches. All rights reserved.</p>
+      <p class="text-gray-700 text-xs">Crafted with passion for horology ⌚</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+async function initHome() {
+  // Hero slides data (minimum 4 slides mapped to their watch DB IDs)
+  const heroSlides = [
+    {
+      watchId: 1,
+      badge: "✦ &nbsp;Est. 2026 · Premium Curated Collection",
+      headline: "Time Is<br><span class=\"gold-text\">Crafted,</span><br>Not Found.",
+      desc: "Explore the world's most sought-after timepieces — from Rolex to Patek Philippe. Each watch a masterpiece of human ingenuity.",
+      img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=600&q=80",
+      watchName: "Rolex Submariner",
+      watchQuote: "The ultimate reference among luxury diving watches"
+    },
+    {
+      watchId: 9,
+      badge: "✦ &nbsp;Horological Icon · Audemars Piguet",
+      headline: "Legacy on<br><span class=\"gold-text\">Your Wrist,</span><br>Not Just Time.",
+      desc: "The Audemars Piguet Royal Oak. Featuring its revolutionary octagonal bezel and exquisite hand-finished integrated design.",
+      img: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=600&q=80",
+      watchName: "Audemars Piguet Royal Oak",
+      watchQuote: "To break the rules, you must first master them"
+    },
+    {
+      watchId: 11,
+      badge: "✦ &nbsp;Space Heritage · Omega Professional",
+      headline: "Precision In<br><span class=\"gold-text\">Every Second,</span><br>Every Era.",
+      desc: "The Omega Speedmaster Professional Moonwatch. Worn by astronauts during all six lunar landing missions in human history.",
+      img: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80",
+      watchName: "Omega Speedmaster",
+      watchQuote: "Tested by NASA, proven on the Moon"
+    },
+    {
+      watchId: 8,
+      badge: "✦ &nbsp;Aesthetic Mastery · Patek Philippe",
+      headline: "A Tradition of<br><span class=\"gold-text\">Pure Elegance,</span><br>Timeless Heritage.",
+      desc: "The Patek Philippe Aquanaut. Blending sporty composite strap materials with the finest Swiss watchmaking heritage.",
+      img: "https://images.unsplash.com/photo-1639006570490-79c0c53f1080?auto=format&fit=crop&w=600&q=80",
+      watchName: "Patek Philippe Aquanaut",
+      watchQuote: "You never actually own a Patek, you merely look after it"
+    }
+  ];
+
+  let currentSlideIdx = 0;
+  let transitioning = false;
+  let rotationInterval = null;
+
+  const hwd = document.getElementById('hero-watch-display');
+  const badgeEl = document.getElementById('hero-badge');
+  const headlineEl = document.getElementById('hero-headline');
+  const descEl = document.getElementById('hero-desc');
+
+  function getCardHTML(slide) {
+    return `
+      <div id="hero-active-card" class="relative w-[390px] h-[510px] rounded-3xl bg-gradient-to-b from-[#151515] to-[#0a0a0a] border border-yellow-600/30 p-6 flex flex-col justify-between items-center shadow-2xl group overflow-hidden cursor-pointer hover:border-yellow-600/50" onclick="location.href='product.html?id=${slide.watchId}'" style="transition: transform 700ms cubic-bezier(0.25, 1, 0.5, 1), opacity 700ms cubic-bezier(0.25, 1, 0.5, 1), filter 700ms cubic-bezier(0.25, 1, 0.5, 1);">
+        <div class="absolute inset-0 bg-gradient-to-tr from-yellow-600/0 via-yellow-600/5 to-yellow-600/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+        <div class="w-full flex justify-between items-center z-10">
+          <span class="text-[11px] font-bold text-yellow-600 uppercase tracking-widest font-sans">Heritage Showcase</span>
+          <span class="text-[11px] font-bold text-gray-500 uppercase tracking-widest font-sans">${slide.watchName.split(' ')[0]}</span>
+        </div>
+        <div class="w-[300px] h-[300px] rounded-full overflow-hidden border border-yellow-600/10 bg-[#0d0d0d] shadow-2xl flex items-center justify-center p-2.5 transition-transform duration-700 group-hover:scale-[1.04] group-hover:border-yellow-600/20">
+          <img src="${slide.img}" alt="${slide.watchName}" class="object-cover w-full h-full rounded-full">
+        </div>
+        <div class="text-center z-10 w-full px-2">
+          <h4 class="text-white font-display font-semibold text-2xl leading-tight mb-2 transition-colors group-hover:text-yellow-500">${slide.watchName}</h4>
+          <p class="text-gray-400 italic text-[13px] leading-snug">"${slide.watchQuote}"</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderHeroSlide(idx) {
+    const slideCenter = heroSlides[idx];
+
+    if (badgeEl) badgeEl.innerHTML = slideCenter.badge;
+    if (headlineEl) headlineEl.innerHTML = slideCenter.headline;
+    if (descEl) descEl.innerHTML = slideCenter.desc;
+
+    if (hwd) {
+      hwd.innerHTML = `
+        <div class="flex items-center justify-center relative w-full h-full overflow-visible">
+          ${getCardHTML(slideCenter)}
+        </div>
+      `;
+    }
+  }
+
+  function cycleHeroSlides(direction = 'next') {
+    if (transitioning) return;
+    transitioning = true;
+
+    // Reset rotation timer on user interaction
+    startRotation();
+
+    // Fade out text elements
+    if (badgeEl) badgeEl.classList.add('hero-fade-out');
+    if (headlineEl) headlineEl.classList.add('hero-fade-out');
+    if (descEl) descEl.classList.add('hero-fade-out');
+    
+    const card = document.getElementById('hero-active-card');
+    
+    // Slide out active card in transition direction
+    if (card) {
+      card.style.transition = 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1), opacity 500ms cubic-bezier(0.25, 1, 0.5, 1), filter 500ms cubic-bezier(0.25, 1, 0.5, 1)';
+      if (direction === 'next') {
+        card.style.transform = 'translateX(-120px) scale(0.95)';
+      } else {
+        card.style.transform = 'translateX(120px) scale(0.95)';
+      }
+      card.style.opacity = '0';
+      card.style.filter = 'blur(8px)';
+    }
+
+    setTimeout(() => {
+      // Update slide index
+      if (direction === 'next') {
+        currentSlideIdx = (currentSlideIdx + 1) % heroSlides.length;
+      } else {
+        currentSlideIdx = (currentSlideIdx - 1 + heroSlides.length) % heroSlides.length;
+      }
+      renderHeroSlide(currentSlideIdx);
+
+      // Pre-position new card on opposite side with transition disabled
+      const newCard = document.getElementById('hero-active-card');
+      if (newCard) {
+        newCard.style.transition = 'none';
+        if (direction === 'next') {
+          newCard.style.transform = 'translateX(120px) scale(0.95)';
+        } else {
+          newCard.style.transform = 'translateX(-120px) scale(0.95)';
+        }
+        newCard.style.opacity = '0';
+        newCard.style.filter = 'blur(8px)';
+
+        // Force browser reflow to apply 'none' transitions instantly
+        newCard.offsetHeight;
+
+        // Slide the new card into the center smoothly
+        newCard.style.transition = 'transform 700ms cubic-bezier(0.25, 1, 0.5, 1), opacity 700ms cubic-bezier(0.25, 1, 0.5, 1), filter 700ms cubic-bezier(0.25, 1, 0.5, 1)';
+        newCard.style.transform = 'translateX(0px) scale(1)';
+        newCard.style.opacity = '1';
+        newCard.style.filter = 'blur(0)';
+      }
+
+      // Fade back in text
+      if (badgeEl) badgeEl.classList.remove('hero-fade-out');
+      if (headlineEl) headlineEl.classList.remove('hero-fade-out');
+      if (descEl) descEl.classList.remove('hero-fade-out');
+      
+      setTimeout(() => {
+        transitioning = false;
+      }, 700);
+    }, 500);
+  }
+
+  function startRotation() {
+    stopRotation();
+    rotationInterval = setInterval(() => cycleHeroSlides('next'), 8000);
+  }
+
+  function stopRotation() {
+    if (rotationInterval) clearInterval(rotationInterval);
+  }
+
+  // Expose function globally for click listeners
+  window.cycleHeroSlides = cycleHeroSlides;
+
+  // Render initial slide
+  renderHeroSlide(0);
+
+  // Start auto-rotation
+  startRotation();
+
+  // Featured
+  try {
+    const { watches } = await api.getFeatured();
+    const fg = document.getElementById('featured-grid');
+    if (fg && watches.length) {
+      fg.innerHTML = watches.slice(0,8).map(w => {
+        const disc = w.originalPrice ? Math.round((1-w.price/w.originalPrice)*100) : 0;
+        const wish = wishlist.has(w.id);
+        return `<div class="watch-card reveal cursor-pointer group" onclick="location.href='product.html?id=${w.id}'">
+          <div class="watch-img-wrap relative">
+            <button class="btn-wish absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 flex items-center justify-center text-lg transition-all ${wish?'text-red-400':'text-gray-600 hover:text-red-400'}" data-id="${w.id}" onclick="event.stopPropagation()">♥</button>
+            ${w.badge?`<span class="badge-gold absolute top-3 left-3 z-10 uppercase text-xs">${w.badge}</span>`:''}
+            ${disc>5?`<span class="absolute bottom-3 right-3 z-10 bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">−${disc}%</span>`:''}
+            ${watchImageOrSVG(w, '130px', '170px')}
+          </div>
+          <div class="p-4">
+            <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-1">${w.brand}</p>
+            <h3 class="text-white font-semibold text-sm leading-tight mb-2 group-hover:text-yellow-400 transition-colors">${w.name}</h3>
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-yellow-500 font-bold">${fmtPrice(w.price)}</span>
+                ${w.originalPrice?`<span class="text-gray-600 text-xs line-through ml-2">${fmtPrice(w.originalPrice)}</span>`:''}
+              </div>
+              <button class="w-8 h-8 rounded-full border border-[#333] text-xs flex items-center justify-center hover:bg-yellow-600 hover:border-yellow-600 hover:text-black transition-all text-gray-400 add-feat-cart" data-id="${w.id}" onclick="event.stopPropagation()" ${w.inStock?'':'disabled style="opacity:0.35"'}>+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      document.querySelectorAll('.add-feat-cart').forEach(b => {
+        b.addEventListener('click', async e => { e.stopPropagation(); const id=+b.dataset.id; try{ b.disabled=true; b.textContent='…'; await api.addToCart(id,1); b.textContent='✓'; b.style.background='#10b981'; showToast('Added to cart!','success'); updateCartBadge(); setTimeout(()=>{b.textContent='+'; b.style.background=''; b.disabled=false;},2000); }catch(e){showToast('Error','error'); b.textContent='+'; b.disabled=false;} });
+      });
+      initReveal();
+    }
+  } catch(e) {
+    document.getElementById('featured-grid').innerHTML='<div class="col-span-4 text-center py-10 text-gray-500">Backend required to load watches.<br><code class="text-yellow-600">cd backend && python app.py</code></div>';
+  }
+
+  // Brands
+  try {
+    const { brands } = await api.getBrands();
+    const bg = document.getElementById('brands-grid');
+    if (bg) bg.innerHTML = brands.map(b => `
+      <a href="collections.html?brand=${encodeURIComponent(b.name)}" class="glass rounded-xl p-5 text-center hover:border-yellow-700/40 transition-all hover:-translate-y-1 reveal group flex flex-col items-center gap-2">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#252525] to-[#111] border border-[#2a2a2a] flex items-center justify-center text-yellow-600 font-display font-bold text-base group-hover:border-yellow-600/40 transition-colors">${b.name[0]}</div>
+        <div>
+          <p class="text-white text-xs font-bold">${b.name}</p>
+          <p class="text-gray-600 text-xs mt-0.5">${b.country}</p>
+        </div>
+      </a>`).join('');
+    initReveal();
+  } catch(e) {}
+
+  // New Arrivals
+  try {
+    const { watches } = await api.getNewArrivals();
+    const ng = document.getElementById('new-grid');
+    if (ng && watches.length) {
+      ng.innerHTML = watches.slice(0,6).map(w => {
+        const wish = wishlist.has(w.id);
+        return `
+        <a href="product.html?id=${w.id}" class="watch-card reveal group block">
+          <div class="watch-img-wrap relative">
+            <button class="btn-wish absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 flex items-center justify-center text-lg transition-all ${wish?'text-red-400':'text-gray-600 hover:text-red-400'}" data-id="${w.id}" onclick="event.stopPropagation()">♥</button>
+            <span class="badge-gold absolute top-3 right-3 z-10">NEW</span>
+            ${watchImageOrSVG(w, '140px', '185px')}
+          </div>
+          <div class="p-4">
+            <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-1">${w.brand}</p>
+            <h3 class="text-white font-semibold group-hover:text-yellow-400 transition-colors mb-1">${w.name}</h3>
+            <p class="text-gray-600 text-xs mb-2">${w.model}</p>
+            <p class="text-yellow-500 font-bold text-lg">${fmtPrice(w.price)}</p>
+          </div>
+        </a>`;
+      }).join('');
+      initReveal();
+    }
+  } catch(e) {}
+
+  // Bind wishlist events
+  document.querySelectorAll('.btn-wish').forEach(b => {
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = +b.dataset.id;
+      const added = wishlist.toggle(id);
+      b.classList.toggle('text-red-400', added);
+      b.classList.toggle('text-gray-600', !added);
+      showToast(added ? '❤️ Added to wishlist' : 'Removed from wishlist');
+      if (window.updateWishlistBadge) window.updateWishlistBadge();
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded', initHome);
+</script>
+</body>
+</html>
+
+
+<!-- Dev checkpoint: feat: construct main landing index.html page layout outline (2026-01-08 14:00:00) -->
