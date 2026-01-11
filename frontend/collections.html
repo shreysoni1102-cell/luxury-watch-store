@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collections — CHRONOS Luxury Watches</title>
+<meta name="description" content="Browse our full collection of luxury watches from 17+ premium brands including Rolex, Patek Philippe, Omega and more.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/custom.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{gold:{400:'#f0d060',500:'#d4af37',600:'#c9a84c',700:'#a07020'}},fontFamily:{display:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}}}</script>
+</head>
+<body class="bg-[#070707] text-white font-sans">
+
+<!-- NAV -->
+<nav id="main-nav" class="nav-blur fixed top-0 w-full z-50 border-b border-[#111]" style="background:rgba(7,7,7,0.92)">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-sm">C</div><span class="font-display text-xl font-bold">CHRONOS</span></a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a><a href="collections.html" class="nav-link active">Collections</a><a href="brands.html" class="nav-link">Brands</a><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="wishlist.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318z"/></svg>
+        <span class="wishlist-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="cart-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-500 text-black text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 text-gray-400 hover:text-white"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-[#1f1f1f] px-6 py-4 flex flex-col gap-3">
+    <a href="index.html" class="text-gray-300 hover:text-yellow-500 py-1">Home</a><a href="collections.html" class="text-yellow-500 py-1">Collections</a><a href="brands.html" class="text-gray-300 hover:text-yellow-500 py-1">Brands</a><a href="contact.html" class="text-gray-300 hover:text-yellow-500 py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="pt-24 pb-10 px-5 border-b border-[#1a1a1a] bg-[#0a0a0a]">
+  <div class="max-w-7xl mx-auto">
+    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-2">Curated Selection</p>
+    <h1 class="font-display text-4xl md:text-5xl font-bold mb-1">Watch <span class="gold-text">Collections</span></h1>
+    <p class="text-gray-500 text-sm">Discover our complete range of luxury timepieces</p>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-5 py-8">
+  <!-- Mobile filter toggle -->
+  <button id="filter-toggle" class="md:hidden w-full flex items-center justify-center gap-2 border border-[#222] rounded-xl py-3 text-gray-400 text-sm hover:border-yellow-600 hover:text-yellow-500 mb-5 transition-colors">
+    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+    Filters & Sort
+  </button>
+
+  <div class="flex gap-7">
+    <!-- SIDEBAR -->
+    <aside id="filter-sidebar" class="hidden md:block w-60 flex-shrink-0 space-y-6">
+      <!-- Search -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-3">Search</h3>
+        <input id="search-col" type="text" placeholder="Brand, model, name…" class="input-gold text-sm">
+      </div>
+      <!-- Brands -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Brand</h3>
+        <div class="space-y-2.5 max-h-48 overflow-y-auto">
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Rolex"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Rolex</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Patek Philippe"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Patek Philippe</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Audemars Piguet"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Audemars Piguet</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Omega"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Omega</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="TAG Heuer"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">TAG Heuer</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Breitling"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Breitling</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="IWC"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">IWC</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Cartier"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Cartier</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Seiko"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Seiko</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="G-Shock"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">G-Shock</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Hublot"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Hublot</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Tudor"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Tudor</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Grand Seiko"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Grand Seiko</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Tissot"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Tissot</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Hamilton"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Hamilton</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="brand" value="Jaeger-LeCoultre"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Jaeger-LeCoultre</span></label>
+        </div>
+      </div>
+      <!-- Category -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Category</h3>
+        <div class="space-y-2.5">
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Dive"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Dive</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Chronograph"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Chronograph</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Dress"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Dress</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Sports"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Sports</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Pilot"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Pilot</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="category" value="Field"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Field</span></label>
+        </div>
+      </div>
+      <!-- Price Range -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Price Range</h3>
+        <div class="space-y-3">
+          <div class="flex justify-between text-xs text-gray-400"><span id="pmin-lbl">$0</span><span id="pmax-lbl">$100,000+</span></div>
+          <input id="price-min" type="range" min="0" max="100000" value="0" step="500" class="range-input">
+          <input id="price-max" type="range" min="0" max="100000" value="100000" step="500" class="range-input">
+        </div>
+      </div>
+      <!-- Movement -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Movement</h3>
+        <div class="space-y-2.5">
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="movement" value="Automatic"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Automatic</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="movement" value="Manual"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Manual / Hand-Wind</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="movement" value="Quartz"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Quartz</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="movement" value="Spring Drive"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Spring Drive</span></label>
+        </div>
+      </div>
+      <!-- Gender -->
+      <div class="glass rounded-xl p-5">
+        <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">For</h3>
+        <div class="space-y-2.5">
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="gender" value="Men"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Men</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="gender" value="Women"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Women</span></label>
+          <label class="filter-item flex items-center gap-2 cursor-pointer group"><input type="checkbox" class="fcb" data-type="gender" value="Unisex"><span class="text-gray-400 group-hover:text-white text-sm transition-colors">Unisex</span></label>
+        </div>
+      </div>
+      <button id="clear-filters-btn" class="w-full py-2.5 rounded-xl border border-[#222] text-gray-400 text-sm hover:border-yellow-600 hover:text-yellow-500 transition-colors">Clear All Filters</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 min-w-0">
+      <!-- Sort Bar -->
+      <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
+        <p class="text-gray-500 text-sm" id="results-count">Loading…</p>
+        <div class="flex items-center gap-3">
+          <label class="text-gray-500 text-xs uppercase tracking-widest">Sort:</label>
+          <select id="sort-sel" class="bg-[#111] border border-[#222] text-white text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-yellow-600 transition-colors">
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+            <option value="newest">New Arrivals</option>
+          </select>
+        </div>
+      </div>
+      <!-- Grid -->
+      <div id="watches-grid" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <!-- Pagination -->
+      <div id="pagination"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-[#0a0a0a] border-t border-[#1a1a1a] py-8 mt-12">
+  <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-xs">C</div><span class="font-display font-bold text-sm">CHRONOS</span></div>
+    <p class="text-gray-700 text-xs">© 2026 CHRONOS. All rights reserved.</p>
+    <div class="flex gap-5 text-xs"><a href="index.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Home</a><a href="brands.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Brands</a><a href="contact.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Contact</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/collections.js"></script>
+</body>
+</html>
