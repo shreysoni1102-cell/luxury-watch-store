@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brands — CHRONOS Luxury Watches</title>
+<meta name="description" content="Explore 17+ luxury watch brands including Rolex, Patek Philippe, Audemars Piguet, Omega and more.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/custom.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{gold:{400:'#f0d060',500:'#d4af37',600:'#c9a84c',700:'#a07020'}},fontFamily:{display:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}}}</script>
+</head>
+<body class="bg-[#070707] text-white font-sans">
+
+<!-- NAV -->
+<nav id="main-nav" class="nav-blur fixed top-0 w-full z-50 border-b border-[#111]" style="background:rgba(7,7,7,0.92)">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-sm">C</div><span class="font-display text-xl font-bold">CHRONOS</span></a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a><a href="collections.html" class="nav-link">Collections</a><a href="brands.html" class="nav-link active">Brands</a><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="wishlist.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318z"/></svg>
+        <span class="wishlist-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="cart-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-500 text-black text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 text-gray-400 hover:text-white"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-[#1f1f1f] px-6 py-4 flex flex-col gap-3">
+    <a href="index.html" class="text-gray-300 hover:text-yellow-500 py-1">Home</a><a href="collections.html" class="text-gray-300 hover:text-yellow-500 py-1">Collections</a><a href="brands.html" class="text-yellow-500 py-1">Brands</a><a href="contact.html" class="text-gray-300 hover:text-yellow-500 py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="pt-24 pb-16 px-5 text-center border-b border-[#1a1a1a] bg-gradient-to-b from-[#0a0a0a] to-[#070707]" style="background:radial-gradient(ellipse at center top,rgba(212,175,55,0.05) 0%,transparent 60%),#0a0a0a">
+  <div class="max-w-2xl mx-auto">
+    <p class="text-yellow-600 text-xs font-bold uppercase tracking-widest mb-3">17+ Prestigious Houses</p>
+    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">Iconic <span class="gold-text">Brands</span></h1>
+    <p class="text-gray-500">From Switzerland to Japan — the world's greatest watchmakers, all in one place.</p>
+  </div>
+</div>
+
+<!-- TIER FILTERS -->
+<div class="sticky top-[65px] z-40 bg-[#070707]/95 backdrop-blur border-b border-[#1a1a1a]">
+  <div class="max-w-7xl mx-auto px-5 py-3 flex gap-2 overflow-x-auto no-scrollbar">
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all active-tier border-yellow-600 bg-yellow-600/10 text-yellow-500" data-tier="">All Brands</button>
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all border-[#222] text-gray-500 hover:border-yellow-600 hover:text-yellow-500" data-tier="Ultra Luxury">Ultra Luxury</button>
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all border-[#222] text-gray-500 hover:border-yellow-600 hover:text-yellow-500" data-tier="Luxury">Luxury</button>
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all border-[#222] text-gray-500 hover:border-yellow-600 hover:text-yellow-500" data-tier="Premium">Premium</button>
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all border-[#222] text-gray-500 hover:border-yellow-600 hover:text-yellow-500" data-tier="Accessible Luxury">Accessible</button>
+    <button class="tier-btn px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-all border-[#222] text-gray-500 hover:border-yellow-600 hover:text-yellow-500" data-tier="Performance">Performance</button>
+  </div>
+</div>
+
+<!-- BRANDS GRID -->
+<section class="max-w-7xl mx-auto px-5 py-14">
+  <div id="brands-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- Populated by JS -->
+    <div class="glass rounded-2xl p-7"><div class="skeleton h-16 w-16 rounded-full mb-5"></div><div class="skeleton h-5 w-32 rounded mb-3"></div><div class="skeleton h-3 w-20 rounded mb-4"></div><div class="skeleton h-16 rounded"></div></div>
+    <div class="glass rounded-2xl p-7"><div class="skeleton h-16 w-16 rounded-full mb-5"></div><div class="skeleton h-5 w-28 rounded mb-3"></div><div class="skeleton h-3 w-24 rounded mb-4"></div><div class="skeleton h-16 rounded"></div></div>
+    <div class="glass rounded-2xl p-7"><div class="skeleton h-16 w-16 rounded-full mb-5"></div><div class="skeleton h-5 w-36 rounded mb-3"></div><div class="skeleton h-3 w-20 rounded mb-4"></div><div class="skeleton h-16 rounded"></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0a0a0a] border-t border-[#1a1a1a] py-8">
+  <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-xs">C</div><span class="font-display font-bold text-sm">CHRONOS</span></div>
+    <p class="text-gray-700 text-xs">© 2026 CHRONOS. All rights reserved.</p>
+    <div class="flex gap-5 text-xs"><a href="index.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Home</a><a href="collections.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Collections</a><a href="contact.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Contact</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+let allBrands = [];
+const tierColors = { 'Ultra Luxury':'#d4af37','Luxury':'#c9a84c','Premium':'#a07020','Accessible Luxury':'#888','Performance':'#666' };
+const tierBg = { 'Ultra Luxury':'rgba(212,175,55,0.1)','Luxury':'rgba(201,168,76,0.08)','Premium':'rgba(160,112,32,0.08)','Accessible Luxury':'rgba(100,100,100,0.08)','Performance':'rgba(80,80,80,0.08)' };
+
+function brandCardHTML(b) {
+  const c = tierColors[b.tier]||'#888';
+  return `<div class="brand-card glass rounded-2xl p-7 hover:border-yellow-700/30 transition-all hover:-translate-y-1 reveal group" data-tier="${b.tier}">
+    <div class="flex items-start gap-5 mb-5">
+      <div class="w-16 h-16 rounded-2xl flex-shrink-0 border border-[#222] flex items-center justify-center font-display font-bold text-2xl group-hover:border-yellow-600/30 transition-colors" style="background:${tierBg[b.tier]||'#111'};color:${c}">${b.name[0]}</div>
+      <div>
+        <h2 class="text-white font-display text-xl font-bold leading-tight">${b.name}</h2>
+        <p class="text-gray-500 text-xs mt-1">${b.country} · Est. ${b.founded}</p>
+        <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:${tierBg[b.tier]||'#111'};color:${c};border:1px solid ${c}20">${b.tier}</span>
+      </div>
+    </div>
+    <p class="text-gray-500 text-sm leading-relaxed mb-5 italic">"${b.tagline}"</p>
+    <p class="text-gray-400 text-sm leading-relaxed mb-5">${b.description}</p>
+    <div class="grid grid-cols-2 gap-3 mb-5 text-xs">
+      <div class="bg-[#0a0a0a] rounded-lg p-3"><p class="text-gray-600 mb-1">Price Range</p><p class="text-white font-medium">${b.priceRange}</p></div>
+      <div class="bg-[#0a0a0a] rounded-lg p-3"><p class="text-gray-600 mb-1">Specialty</p><p class="text-white font-medium leading-tight">${b.specialty.split(',')[0]}</p></div>
+    </div>
+    <a href="collections.html?brand=${encodeURIComponent(b.name)}" class="flex items-center justify-between w-full py-2.5 px-4 rounded-xl text-sm font-semibold transition-all" style="background:${tierBg[b.tier]||'rgba(30,30,30,0.5)'};color:${c};border:1px solid ${c}20" onmouseover="this.style.background='${c}';this.style.color='#000'" onmouseout="this.style.background='${tierBg[b.tier]||'rgba(30,30,30,0.5)'}';this.style.color='${c}'">
+      <span>View ${b.watchCount} Watch${b.watchCount!==1?'es':''}</span>
+      <span>→</span>
+    </a>
+  </div>`;
+}
+
+function renderBrands(tier = '') {
+  const filtered = tier ? allBrands.filter(b => b.tier === tier) : allBrands;
+  const container = document.getElementById('brands-container');
+  container.innerHTML = filtered.map(brandCardHTML).join('');
+  initReveal();
+}
+
+async function initBrands() {
+  try {
+    const { brands } = await api.getBrands();
+    allBrands = brands;
+    renderBrands();
+  } catch(e) {
+    document.getElementById('brands-container').innerHTML='<div class="col-span-3 text-center py-20 text-red-400">⚠ Backend not connected. Run: <code class="bg-[#1a1a1a] px-2 rounded">cd backend && python app.py</code></div>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initBrands();
+  document.querySelectorAll('.tier-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tier-btn').forEach(b => { b.classList.remove('active-tier','border-yellow-600','bg-yellow-600/10','text-yellow-500'); b.classList.add('border-[#222]','text-gray-500'); });
+      btn.classList.add('active-tier','border-yellow-600','bg-yellow-600/10','text-yellow-500');
+      btn.classList.remove('border-[#222]','text-gray-500');
+      renderBrands(btn.dataset.tier);
+    });
+  });
+});
+</script>
+</body>
+</html>
