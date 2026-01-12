@@ -84,4 +84,4 @@ window.wishlist = wishlist;
 window.cartCache = cartCache;
 
 
-// Dev checkpoint: feat: implement base frontend API client wrapper api.js (2026-01-09 09:15:00)
+// Dev checkpoint: refactor: simplify fetch requests error handling in api.js (2026-01-12 18:00:00)
