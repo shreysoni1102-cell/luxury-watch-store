@@ -201,6 +201,3 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('DOMContentLoaded', loadProduct);
-
-
-// Dev checkpoint: feat: implement dynamic reviews list and rating summary panels (2026-01-13 11:45:00)
