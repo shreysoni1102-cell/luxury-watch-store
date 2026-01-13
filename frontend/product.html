@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch Detail — CHRONOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/custom.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{gold:{400:'#f0d060',500:'#d4af37',600:'#c9a84c',700:'#a07020'}},fontFamily:{display:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}}}</script>
+</head>
+<body class="bg-[#070707] text-white font-sans">
+
+<!-- NAV -->
+<nav id="main-nav" class="nav-blur fixed top-0 w-full z-50 border-b border-[#111]" style="background:rgba(7,7,7,0.92)">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-sm">C</div><span class="font-display text-xl font-bold">CHRONOS</span></a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link">Home</a><a href="collections.html" class="nav-link active">Collections</a><a href="brands.html" class="nav-link">Brands</a><a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="wishlist.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318z"/></svg>
+        <span class="wishlist-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" class="relative p-2.5 rounded-full hover:bg-[#1a1a1a] transition-colors text-gray-400 hover:text-yellow-500">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="cart-badge hidden absolute -top-0.5 -right-0.5 w-4 h-4 bg-yellow-500 text-black text-xs font-bold rounded-full items-center justify-center">0</span>
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 text-gray-400 hover:text-white"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-t border-[#1f1f1f] px-6 py-4 flex flex-col gap-3">
+    <a href="index.html" class="text-gray-300 hover:text-yellow-500 py-1">Home</a><a href="collections.html" class="text-yellow-500 py-1">Collections</a><a href="brands.html" class="text-gray-300 hover:text-yellow-500 py-1">Brands</a><a href="contact.html" class="text-gray-300 hover:text-yellow-500 py-1">Contact</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="pt-20 pb-4 px-5 border-b border-[#1a1a1a] bg-[#0a0a0a]">
+  <div class="max-w-7xl mx-auto">
+    <div id="product-breadcrumb" class="flex items-center text-xs text-gray-600">
+      <a href="index.html" class="hover:text-yellow-500 transition-colors">Home</a>
+      <span class="mx-2">/</span><a href="collections.html" class="hover:text-yellow-500 transition-colors">Collections</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MAIN -->
+<div id="product-main" class="max-w-7xl mx-auto px-5 py-12 grid md:grid-cols-2 gap-12 items-start">
+  <!-- LEFT: Images -->
+  <div>
+    <div id="product-watch-img" class="bg-gradient-to-br from-[#0f0f0f] to-[#070707] border border-[#1a1a1a] rounded-2xl flex items-center justify-center p-8 min-h-[380px] mb-4 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-t from-yellow-900/5 to-transparent pointer-events-none"></div>
+      <div class="skeleton w-48 h-64 rounded-xl"></div>
+    </div>
+    <div id="product-thumbs" class="flex gap-3"></div>
+  </div>
+  <!-- RIGHT: Info -->
+  <div>
+    <div class="flex items-center gap-3 mb-4">
+      <span id="product-badge" class="hidden badge-gold text-xs uppercase"></span>
+      <span id="stock-status" class="text-green-400 text-sm font-medium">● Loading…</span>
+    </div>
+    <p id="product-brand" class="text-yellow-600 text-sm font-bold uppercase tracking-widest mb-2"></p>
+    <h1 id="product-name" class="font-display text-4xl md:text-5xl font-bold mb-1"></h1>
+    <p id="product-model" class="text-gray-500 text-sm mb-4"></p>
+    <div id="product-rating" class="flex items-center gap-2 mb-6"></div>
+    <div class="flex items-baseline gap-4 mb-6">
+      <span id="product-price" class="text-yellow-500 font-display text-4xl font-bold"></span>
+      <span id="product-orig" class="hidden text-gray-500 text-xl line-through"></span>
+      <span id="product-disc" class="hidden bg-red-500/20 text-red-400 text-sm font-bold px-2 py-0.5 rounded-full"></span>
+    </div>
+    <p id="product-desc" class="text-gray-400 leading-relaxed mb-8 text-sm border-l-2 border-yellow-700/40 pl-4"></p>
+    <!-- Key Features -->
+    <div class="mb-8">
+      <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Key Features</h3>
+      <ul id="features-list" class="space-y-1"></ul>
+    </div>
+    <!-- Qty + Add to Cart -->
+    <div class="flex items-center gap-4 mb-4">
+      <div class="flex items-center border border-[#222] rounded-xl overflow-hidden">
+        <button id="qty-minus" class="w-10 h-11 text-gray-400 hover:text-white hover:bg-[#1a1a1a] transition-colors border-r border-[#222] text-lg">−</button>
+        <input id="qty-inp" type="number" value="1" min="1" max="10" class="w-12 h-11 bg-transparent text-white text-center text-sm focus:outline-none">
+        <button id="qty-plus" class="w-10 h-11 text-gray-400 hover:text-white hover:bg-[#1a1a1a] transition-colors border-l border-[#222] text-lg">+</button>
+      </div>
+      <button id="add-cart-btn" class="btn-gold flex-1 py-3.5 rounded-xl font-bold text-sm uppercase tracking-widest">Add to Cart</button>
+    </div>
+    <button id="wishlist-btn" class="w-full py-3 rounded-xl border border-[#222] text-gray-400 text-sm hover:border-yellow-600 hover:text-yellow-500 transition-colors mb-6">♡ Add to Wishlist</button>
+    <!-- Trust badges -->
+    <div class="grid grid-cols-3 gap-3 mb-8">
+      <div class="glass rounded-xl p-3 text-center"><div class="text-base mb-1">🔐</div><p class="text-gray-500 text-xs">Authentic Guaranteed</p></div>
+      <div class="glass rounded-xl p-3 text-center"><div class="text-base mb-1">🚀</div><p class="text-gray-500 text-xs">Insured Delivery</p></div>
+      <div class="glass rounded-xl p-3 text-center"><div class="text-base mb-1">↩️</div><p class="text-gray-500 text-xs">30-Day Returns</p></div>
+    </div>
+    <!-- Specs Accordion -->
+    <div class="border border-[#1a1a1a] rounded-xl overflow-hidden">
+      <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="w-full flex items-center justify-between px-5 py-4 text-white font-semibold text-sm hover:bg-[#0f0f0f] transition-colors">
+        <span>Specifications</span><span class="text-yellow-600">▾</span>
+      </button>
+      <div id="spec-table" class="px-5 pb-4 bg-[#0a0a0a]"></div>
+    </div>
+</div>
+</div>
+
+<!-- REVIEWS SECTION -->
+<section class="max-w-7xl mx-auto px-5 pb-12">
+  <div class="border-t border-[#1a1a1a] pt-12">
+    <h2 class="font-display text-3xl font-bold mb-8">Customer <span class="gold-text">Reviews</span></h2>
+    
+    <div class="grid md:grid-cols-3 gap-8 items-start">
+      <!-- Write a Review Form -->
+      <div class="glass rounded-2xl p-6">
+        <h3 class="font-display text-xl font-bold mb-4">Write a Review</h3>
+        <form id="review-form" class="space-y-4">
+          <div>
+            <label class="text-gray-400 text-xs uppercase tracking-widest mb-1.5 block">Your Name</label>
+            <input id="rv-name" type="text" placeholder="John Doe" class="input-gold text-sm" required>
+          </div>
+          <div>
+            <label class="text-gray-400 text-xs uppercase tracking-widest mb-1.5 block">Rating</label>
+            <select id="rv-rating" class="input-gold text-sm" required>
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-gray-400 text-xs uppercase tracking-widest mb-1.5 block">Comment</label>
+            <textarea id="rv-comment" rows="4" placeholder="Share your experience with this timepiece..." class="input-gold text-sm resize-none" required></textarea>
+          </div>
+          <button type="submit" id="rv-btn" class="btn-gold w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider">Submit Review</button>
+        </form>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="md:col-span-2 space-y-4">
+        <!-- Summary Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-[#1a1a1a] mb-6">
+          <div>
+            <h3 class="font-display text-xl font-bold mb-1">Customer Feedback</h3>
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+              <span id="reviews-avg-rating" class="font-bold text-white text-base"></span>
+              <span id="reviews-stars"></span>
+              <span id="reviews-count-lbl"></span>
+            </div>
+          </div>
+        </div>
+        <div id="reviews-container" class="space-y-4">
+          <!-- Populated by JS -->
+          <p class="text-gray-500 text-sm">No reviews yet. Be the first to write a review!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATED WATCHES -->
+<section class="max-w-7xl mx-auto px-5 pb-16">
+  <div class="border-t border-[#1a1a1a] pt-12">
+    <h2 class="font-display text-3xl font-bold mb-8">Related <span class="gold-text">Watches</span></h2>
+    <div id="related-grid" class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#0a0a0a] border-t border-[#1a1a1a] py-8">
+  <div class="max-w-7xl mx-auto px-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+    <div class="flex items-center gap-3"><div class="w-7 h-7 rounded-full bg-gradient-to-br from-yellow-600 to-yellow-900 flex items-center justify-center text-black font-bold text-xs">C</div><span class="font-display font-bold text-sm">CHRONOS</span></div>
+    <p class="text-gray-700 text-xs">© 2026 CHRONOS. All rights reserved.</p>
+    <div class="flex gap-5 text-xs"><a href="collections.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Collections</a><a href="brands.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Brands</a><a href="contact.html" class="text-gray-600 hover:text-yellow-500 transition-colors">Contact</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/product.js"></script>
+</body>
+</html>
+
+
+<!-- Dev checkpoint: feat: design detailed timepiece product view layout product.html (2026-01-13 09:30:00) -->
