@@ -330,6 +330,3 @@ if __name__ == '__main__':
         open_browser()
 
     app.run(debug=True, port=5000)
-
-
-# Dev checkpoint: feat: initialize Flask app server structure app.py (2026-01-07 15:10:00)
