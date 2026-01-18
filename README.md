@@ -129,4 +129,3 @@ Open `frontend/index.html` in your browser
 
 ---
 
-*Built with ❤️ for the love of horology*
