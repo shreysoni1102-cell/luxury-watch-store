@@ -255,6 +255,3 @@ body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-ser
 @media (max-width: 768px) {
   .watch-card { border-radius: 12px; }
 }
-
-
-/* Dev checkpoint: style: style circular badge notifications inside main nav header (2026-01-16 17:20:00) */
