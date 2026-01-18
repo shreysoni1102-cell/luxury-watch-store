@@ -130,6 +130,3 @@ Open `frontend/index.html` in your browser
 ---
 
 *Built with ❤️ for the love of horology*
-
-
-<!-- Dev checkpoint: docs: document luxury watch store system architecture in README (2026-01-06 18:15:00) -->
